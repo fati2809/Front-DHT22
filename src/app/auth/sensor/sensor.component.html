@@ -1,0 +1,107 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-800 p-6 text-white">
+
+  <!-- Navbar -->
+  <app-navbar></app-navbar>
+
+  <div class="container mx-auto text-center mt-24 px-4">
+
+    <h2 class="text-3xl font-bold mb-10 drop-shadow-lg">
+      Lecturas del Sensor en Tiempo Real
+    </h2>
+
+    <!-- Tarjetas de datos -->
+    <div class="flex flex-wrap justify-center gap-8 mb-12">
+
+      <div class="card temp glass-card">
+        <h3 class="text-xl font-semibold mb-2">Temperatura</h3>
+        <p class="text-3xl font-bold">{{ ultimoTemp }} °C</p>
+      </div>
+
+      <div class="card hum glass-card">
+        <h3 class="text-xl font-semibold mb-2">Humedad</h3>
+        <p class="text-3xl font-bold">{{ ultimoHum }} %</p>
+      </div>
+
+      <div class="card tiempo glass-card">
+        <h3 class="text-xl font-semibold mb-2">Intervalo</h3>
+        <p class="text-3xl font-bold">{{ intervalo }} s</p>
+      </div>
+
+    </div>
+
+    <hr class="border-gray-700 mb-8">
+
+    <!-- Tabla -->
+    <div class="overflow-x-auto">
+      <table class="tabla glass-table w-full text-center border-collapse">
+        <thead>
+          <tr>
+            <th>Temperatura</th>
+            <th>Humedad</th>
+            <th>Intervalo</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of datos" class="hover:bg-white/10">
+            <td>{{ d.temp }}</td>
+            <td>{{ d.hum }}</td>
+            <td>{{ d.intervalo }}</td>
+            <td>{{ d.inserted_at | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* Tarjetas Glass */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  width: 220px;
+  padding: 20px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+}
+
+/* Colores para cada tarjeta */
+.temp { border-color: rgba(255, 136, 0, 0.5); }
+.hum { border-color: rgba(0, 136, 255, 0.5); }
+.tiempo { border-color: rgba(0, 255, 100, 0.5); }
+
+/* Tabla Glass */
+.glass-table {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.glass-table th {
+  background: rgba(255,255,255,0.1);
+  color: #0ff;
+  padding: 12px;
+}
+
+.glass-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.glass-table tr:hover {
+  background: rgba(255,255,255,0.1);
+}
+</style>

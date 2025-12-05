@@ -1,0 +1,51 @@
+<div class="min-h-screen flex justify-center items-center bg-gradient-to-br from-gray-900 via-black to-gray-800 p-6">
+
+  <div class="backdrop-blur-2xl bg-white/10 border border-white/20 shadow-2xl 
+              w-80 p-8 rounded-2xl text-center">
+
+    <!-- ICONO -->
+    <div class="flex justify-center mb-4">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           height="70" width="70" 
+           class="drop-shadow-xl opacity-90"
+           fill="white">
+        <path d="M35 38q-6.25 0-10.625-4.375T20 23q0-6.25 4.375-10.625T35 8q6.25 0 10.625 4.375T50 23q0 6.25-4.375 10.625T35 38Zm0 8q9.1 0 16.55 4.325Q58 54.65 62 62.05q-.45 1.95-1.475 3.4Q59.5 66.9 58 68H12q-1.5-1.1-2.525-2.55Q8.45 64.95 8 63q4-7.4 11.45-11.725Q26.9 47 35 47Z"/>
+      </svg>
+    </div>
+
+    <h2 class="text-white text-2xl font-semibold mb-6 drop-shadow">
+      Inicio de Sesión
+    </h2>
+
+    <!-- INPUT USUARIO -->
+    <input
+      type="text"
+      placeholder="Usuario"
+      [(ngModel)]="username"
+      class="w-full p-3 mb-4 bg-white/20 border border-white/30 rounded-xl 
+             text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-400 
+             outline-none backdrop-blur-xl"
+    />
+
+    <!-- INPUT PASSWORD -->
+    <input
+      type="password"
+      placeholder="Contraseña"
+      [(ngModel)]="password"
+      class="w-full p-3 mb-4 bg-white/20 border border-white/30 rounded-xl 
+             text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-400 
+             outline-none backdrop-blur-xl"
+    />
+
+    <!-- BOTÓN -->
+    <button
+      (click)="login()"
+      class="w-full py-3 rounded-xl text-white font-semibold 
+             bg-blue-500/60 hover:bg-blue-500/80 shadow-xl
+             hover:shadow-blue-400/40 transition backdrop-blur-xl"
+    >
+      Entrar
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<nav class="navbar">
+  <div class="brand">Panel IoT</div>
+
+  <div class="links">
+    <a routerLink="/dashboard" routerLinkActive="active-blue">Usuarios</a>
+    <a routerLink="/sensor" routerLinkActive="active-green">Datos Sensores</a>
+    <button (click)="logout()" class="logout-btn">Salir</button>
+  </div>
+</nav>
+
+<style>
+/* Navbar Glass */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 40px;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+}
+
+/* Logo / Brand */
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  color: #4db8ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #0099ff, 0 0 20px #0099ff;
+  cursor: default;
+}
+
+/* Links Container */
+.links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Links & Button */
+.links a,
+.logout-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  transition: 0.25s ease-in-out;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Hover Effects */
+.links a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 50, 50, 0.25);
+  box-shadow: 0 0 12px red;
+  transform: translateY(-2px);
+}
+
+/* Active Links */
+.active-blue {
+  background: rgba(0, 150, 255, 0.5) !important;
+  box-shadow: 0 0 15px #0099ff;
+  border: 1px solid #33bbff;
+}
+
+.active-green {
+  background: rgba(0, 220, 70, 0.5) !important;
+  box-shadow: 0 0 15px #00ff6a;
+  border: 1px solid #00ff6a;
+}
+</style>

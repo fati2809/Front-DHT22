@@ -1,0 +1,4 @@
+nav {
+  backdrop-filter: blur(10px);
+  background: rgba(17, 24, 39, 0.95);
+}

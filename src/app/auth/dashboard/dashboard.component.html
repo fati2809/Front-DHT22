@@ -1,0 +1,59 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black p-6 text-white">
+
+  <!-- Navbar -->
+  <app-navbar (logout)="logout()"></app-navbar>
+
+  <div class="container mx-auto mt-24 px-4">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-3xl font-bold drop-shadow">Usuarios Registrados</h2>
+      <button
+        class="px-4 py-2 rounded-xl text-white bg-blue-500/50 hover:bg-blue-500/70 backdrop-blur-md shadow-lg transition"
+        (click)="toggleForm()">
+        {{ showForm ? 'Cerrar Formulario' : 'Agregar Usuario' }}
+      </button>
+    </div>
+
+    <!-- Formulario Glass -->
+    <div *ngIf="showForm"
+         class="backdrop-blur-xl bg-white/20 border border-white/30 rounded-2xl shadow-xl p-6 space-y-4 mb-8">
+
+      <h3 class="text-xl font-semibold text-white">Nuevo Usuario</h3>
+
+      <input type="text" [(ngModel)]="newUser.username" placeholder="Usuario"
+             class="w-full p-3 rounded-xl bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:ring-2 focus:ring-blue-400 outline-none">
+
+      <input type="password" [(ngModel)]="newUser.password" placeholder="Contraseña"
+             class="w-full p-3 rounded-xl bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:ring-2 focus:ring-blue-400 outline-none">
+
+      <button
+        class="w-full py-3 bg-green-500/50 hover:bg-green-500/70 text-white rounded-xl backdrop-blur-md shadow-lg transition"
+        (click)="addUser()">
+        Crear Usuario
+      </button>
+    </div>
+
+    <!-- Tabla Glass -->
+    <div class="overflow-x-auto backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-xl">
+      <table class="min-w-full text-white text-center">
+        <thead>
+          <tr class="bg-white/20">
+            <th class="px-6 py-3 font-semibold">ID</th>
+            <th class="px-6 py-3 font-semibold">Usuario</th>
+            <th class="px-6 py-3 font-semibold">Contraseña (Hash)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let u of users" class="border-t border-white/20 hover:bg-white/20 transition">
+            <td class="px-6 py-3">{{ u.id }}</td>
+            <td class="px-6 py-3">{{ u.username }}</td>
+            <td class="px-6 py-3 font-mono text-sm opacity-80">{{ u.hashed_password }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
